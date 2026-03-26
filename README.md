@@ -147,6 +147,61 @@ If the request is successful, the EVSE will return a **JSON response** containin
 If you see JSON data, your IP address, username, and password are correct.
 
 
+## Development
+
+Python **3.9+** matches the CI matrix; use a version compatible with your target Home Assistant release (the test stack installs Home Assistant via `pytest-homeassistant-custom-component`). **3.11 or 3.12** often avoids compiling dependencies from source; on **3.13** some packages (for example `lru-dict`) may not publish wheels yet and will build C extensions locally.
+
+### One-time setup
+
+1. Ensure `venv` works (`python3 -m venv`). On Debian/Ubuntu you may need:
+
+   ```bash
+   sudo apt install python3-venv python3-dev build-essential
+   ```
+
+   Use `python3.13-dev` (or your exact minor version) instead of `python3-dev` if the metapackage does not match the interpreter you use for the venv.
+
+2. Create the environment and install dev dependencies (tests, flake8, black, isort, pre-commit):
+
+   ```bash
+   ./scripts/dev-setup.sh
+   ```
+
+   Or with Make:
+
+   ```bash
+   make install
+   ```
+
+3. Activate the virtualenv:
+
+   ```bash
+   source .venv/bin/activate
+   ```
+
+### Commands
+
+| Command | Purpose |
+|--------|---------|
+| `pytest -v` or `make test` | Run tests |
+| `make lint` | Flake8 (same style of checks as CI) |
+| `make format` | Apply isort + black to `custom_components` and `tests` |
+| `pre-commit install` | Optional git hooks (flake8 on commit) |
+
+CI installs only `requirements_test.txt` plus flake8; full local tooling is in `requirements_dev.txt`.
+
+### Troubleshooting: `Python.h: No such file or directory` / `lru-dict` wheel build
+
+The Home Assistant test stack pulls in packages with C extensions. If pip tries to build them from source, you need the **Python development headers** and a working C compiler. On Debian/Ubuntu:
+
+```bash
+sudo apt install build-essential python3-dev
+# or, for Python 3.13 specifically:
+sudo apt install build-essential python3.13-dev
+```
+
+Then recreate the venv and install again (`rm -rf .venv && ./scripts/dev-setup.sh`). Alternatively, use **Python 3.11 or 3.12** for the venv so more dependencies install from pre-built wheels.
+
 ## Contributing
 
 Contributions are welcome! Please feel free to submit issues and pull requests. Between me and AI code assistance, there's very little intelligence currently working on this.

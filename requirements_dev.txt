@@ -1,7 +1,13 @@
-# Development requirements
-black==23.7.0
-isort==5.12.0
-pylint==2.17.5
-pytest==7.4.0
-pytest-cov==4.1.0
-pytest-asyncio==0.21.1
+# Full local development environment (tests, lint, format).
+# Usage: python3 -m venv .venv && .venv/bin/pip install -r requirements_dev.txt
+#
+# Requires a Python with venv support (e.g. Debian/Ubuntu: apt install python3-venv).
+-r requirements_test.txt
+
+black>=23.7.0
+flake8>=6.0.0
+isort>=5.12.0
+pylint>=2.17.5
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+pre-commit>=3.0.0

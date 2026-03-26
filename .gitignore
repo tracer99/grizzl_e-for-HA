@@ -1,8 +1,12 @@
 # Python virtual environments
 .venv/
 venv/
-# Tests cache
+# Tests / tooling
 tests/__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+
 sample_data/
 
 # macOS Finder junk

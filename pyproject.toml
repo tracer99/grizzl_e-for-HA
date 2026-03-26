@@ -1,0 +1,14 @@
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 127
+target-version = ["py39", "py310", "py311"]
+include = "\\.pyi?$"
+extend-exclude = "/\\.venv/"
+
+[tool.isort]
+profile = "black"
+line_length = 127
+skip_gitignore = true
